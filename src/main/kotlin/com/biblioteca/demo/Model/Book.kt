@@ -9,9 +9,7 @@ import jakarta.persistence.Table
 @Entity
 @Table(name = "books")
 data class Book(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    val id: String = null,
+    @Id val id: String = java.util.UUID.randomUUID().toString(),
     val title: String = "",
     val author: String = "",
     val coverUrl: String = "",

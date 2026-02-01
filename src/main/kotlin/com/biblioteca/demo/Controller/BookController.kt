@@ -17,7 +17,7 @@ class BookController(private val bookRepository: BookRepository) {
     fun addBook(@RequestBody book: Book): Book = bookRepository.save(book)
 
     @GetMapping("/{id}")
-    fun getBookById(@PathVariable id: Long): Book {
+    fun getBookById(@PathVariable id: String): Book {
         return bookRepository.findById(id).orElseThrow {
             RuntimeException("Livro não encontrado")
         }

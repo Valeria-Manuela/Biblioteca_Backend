@@ -2,15 +2,20 @@ package com.biblioteca.demo.Model
 
 import jakarta.persistence.Entity
 import jakarta.persistence.Id
-import java.util.UUID
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+
+
+
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 @Entity
 data class ReadingGoal(
     @Id
-    val id: String = UUID.randomUUID().toString(),
-    val title: String = "",
-    val createdAt: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
-    var isCompleted: Boolean = false
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    val id: Long? = null,
+    val description: String = "",
+    val completed: Boolean = false,
+    val createdAt: String = LocalDateTime.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"))
 )
